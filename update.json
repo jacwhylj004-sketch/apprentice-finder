@@ -1,0 +1,63 @@
+{
+    "build":  2,
+    "name":  "1.1",
+    "shell":  1,
+    "notes":  "New Search for me button, which picks out the best apprenticeships for you.",
+    "files":  [
+                  {
+                      "path":  "index.html",
+                      "sha256":  "01ea9e7f07fc69e7e671b581b951e6681ff6df81d6ed5c932fe2f91f158e5c93",
+                      "size":  765
+                  },
+                  {
+                      "path":  "manifest.webmanifest",
+                      "sha256":  "c4ee8a212813f8aec1a24664830842780b1e306022e37414cbeb71404a0114b4",
+                      "size":  354
+                  },
+                  {
+                      "path":  "style.css",
+                      "sha256":  "a6efc4afb8dbc84fdc15388642f02ddd180e50bab23241e1422087197538546b",
+                      "size":  16446
+                  },
+                  {
+                      "path":  "sw.js",
+                      "sha256":  "9ac73f3f8d22b3ee32f481e67062247ea580e50c041d341e426c15aef35e3943",
+                      "size":  2819
+                  },
+                  {
+                      "path":  "version.json",
+                      "sha256":  "1e59c3062927ff25e7847a0d4e3fe3ea6dc0145fb85daea04a1ff3e1172cd7f5",
+                      "size":  154
+                  },
+                  {
+                      "path":  "icons/icon-192.png",
+                      "sha256":  "1490adb4db790e4553891fb9f2b9ec76a8aabdc8591780ec4dc41eb78a5e058f",
+                      "size":  4201
+                  },
+                  {
+                      "path":  "icons/icon-512.png",
+                      "sha256":  "ad32dc10c2312b2aeb6512a1b206d1bc7950b8724ee402c71618df1a9b430710",
+                      "size":  12985
+                  },
+                  {
+                      "path":  "js/app.js",
+                      "sha256":  "e1e3b13caf0b2e383060e0841f5b1c7cdc3096cf14974a725d1978e33a3cc421",
+                      "size":  49118
+                  },
+                  {
+                      "path":  "js/match.js",
+                      "sha256":  "6667b6a7f5e9d6c5dce6ad21c5dd99b7fdf621076623259e5c3e9a478e2eb56c",
+                      "size":  29199
+                  },
+                  {
+                      "path":  "js/stats.js",
+                      "sha256":  "bedc15197e799aed83bb015f4b5dfeea9b83ae1ddfdf361c5a75759224e21a6b",
+                      "size":  14303
+                  },
+                  {
+                      "path":  "js/util.js",
+                      "sha256":  "16a17ce28a2d02f492b5f052340f65fe6f29e45923b59bafdbbd28a7a85a5c62",
+                      "size":  7451
+                  }
+              ]
+}

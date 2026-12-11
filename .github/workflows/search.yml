@@ -1,0 +1,33 @@
+# Searches for new apprenticeships and puts the list on the "data" branch, which the app downloads. The branch only ever holds the newest list.
+name: Search for apprenticeships
+on:
+  schedule:
+    - cron: '17 5,9,13,17,21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: search
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the last list
+        run: |
+          mkdir -p data
+          git fetch --depth 1 origin data && git show FETCH_HEAD:vacancies.json > data/vacancies.json || rm -f data/vacancies.json
+      - name: Search
+        run: python3 -I collector/collect.py data/vacancies.json
+      - name: Save the new list
+        run: |
+          mkdir out && cp data/vacancies.json out/ && cd out
+          git init -q -b data && git add vacancies.json
+          git -c user.name=search -c user.email=search@users.noreply.github.com commit -q -m "Apprenticeships $(date -u +%F\ %H:%M)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+      - name: Stay switched on
+        # GitHub turns off timed jobs after 60 quiet days; this resets the count.
+        run: gh workflow enable search.yml --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
